@@ -912,4 +912,46 @@ span {
   .footer {
     padding: 30px 6%;
   }
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    background-color: #080b16;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  /* CV Buttons */
+  .btn-cv,
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    margin: 10px 5px 0 0;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  /* View CV */
+  .btn-cv {
+    background: linear-gradient(135deg, #7657ff, #438cff);
+    color: white;
+  }
+
+  /* Download CV */
+  .btn-download {
+    background: transparent;
+    border: 1px solid #7657ff;
+    color: white;
+  }
+
+  .btn-cv:hover,
+  .btn-download:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(118, 87, 255, 0.3);
+  }
 }

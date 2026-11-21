@@ -229,5 +229,3 @@ if (footerYear) {
             `© ${new Date().getFullYear()} KAO NY. All Rights Reserved.`;
     }
 }
-
-console.log("KAO NY Portfolio Website Loaded Successfully!");
