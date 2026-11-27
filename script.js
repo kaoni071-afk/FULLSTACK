@@ -1,54 +1,84 @@
+
+/* =====================================
+   KAO NY - PERSONAL PORTFOLIO
+   JavaScript
+===================================== */
+
+
+/* 1. MOBILE NAVIGATION */
+
 const menuBtn = document.getElementById("menuBtn");
 const navbar = document.getElementById("navbar");
 
-menuBtn.addEventListener("click", () => {
-    navbar.classList.toggle("show");
+if (menuBtn && navbar) {
+    const menuIcon = menuBtn.querySelector("i");
 
-    const icon = menuBtn.querySelector("i");
+    menuBtn.addEventListener("click", () => {
+        const isOpen = navbar.classList.toggle("show");
 
-    if (navbar.classList.contains("show")) {
-        icon.className = "fas fa-xmark";
-    } else {
-        icon.className = "fas fa-bars";
-    }
-});
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
 
-
-document.querySelectorAll(".navbar a").forEach(link => {
-    link.addEventListener("click", () => {
-        navbar.classList.remove("show");
-        menuBtn.querySelector("i").className = "fas fa-bars";
+        if (menuIcon) {
+            menuIcon.className = isOpen
+                ? "fas fa-xmark"
+                : "fas fa-bars";
+        }
     });
-});
 
-const themeBtn = document.getElementById("themeBtn");
-const themeIcon = themeBtn.querySelector("i");
+    document.querySelectorAll(".navbar a").forEach(link => {
+        link.addEventListener("click", () => {
+            navbar.classList.remove("show");
+            menuBtn.setAttribute("aria-expanded", "false");
 
-const savedTheme = localStorage.getItem("portfolio-theme");
-
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    themeIcon.className = "fas fa-sun";
+            if (menuIcon) {
+                menuIcon.className = "fas fa-bars";
+            }
+        });
+    });
 }
 
-themeBtn.addEventListener("click", () => {
 
-    document.body.classList.toggle("light-mode");
+/* 2. DARK MODE / LIGHT MODE */
 
-    const isLight =
-        document.body.classList.contains("light-mode");
+const themeBtn = document.getElementById("themeBtn");
 
-    themeIcon.className = isLight
-        ? "fas fa-sun"
-        : "fas fa-moon";
+if (themeBtn) {
+    const themeIcon = themeBtn.querySelector("i");
+    const savedTheme = localStorage.getItem("portfolio-theme");
 
-    localStorage.setItem(
-        "portfolio-theme",
-        isLight ? "light" : "dark"
-    );
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+    }
 
-});
+    function updateThemeIcon() {
+        if (!themeIcon) return;
 
+        const isLight = document.body.classList.contains("light-mode");
+
+        themeIcon.className = isLight
+            ? "fas fa-sun"
+            : "fas fa-moon";
+    }
+
+    updateThemeIcon();
+
+    themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("light-mode");
+
+        const isLight =
+            document.body.classList.contains("light-mode");
+
+        localStorage.setItem(
+            "portfolio-theme",
+            isLight ? "light" : "dark"
+        );
+
+        updateThemeIcon();
+    });
+}
+
+
+/* 3. TYPING ANIMATION */
 
 const words = [
     "Computer Science Student",
@@ -58,81 +88,72 @@ const words = [
     "Future IT Professional"
 ];
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
+const typingElement = document.querySelector(".typing");
 
-const typingElement =
-    document.querySelector(".typing");
+if (typingElement) {
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-function typeEffect() {
+    function typeEffect() {
+        const currentWord = words[wordIndex];
 
-    const currentWord = words[wordIndex];
+        if (deleting) {
+            charIndex--;
+        } else {
+            charIndex++;
+        }
 
-    if (deleting) {
-        charIndex--;
-    } else {
-        charIndex++;
+        typingElement.textContent =
+            currentWord.substring(0, charIndex);
+
+        let speed = deleting ? 50 : 100;
+
+        if (!deleting && charIndex === currentWord.length) {
+            deleting = true;
+            speed = 1500;
+        } else if (deleting && charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            speed = 400;
+        }
+
+        setTimeout(typeEffect, speed);
     }
 
-    typingElement.textContent =
-        currentWord.substring(0, charIndex);
-
-    let speed = deleting ? 50 : 100;
-
-    if (!deleting &&
-        charIndex === currentWord.length) {
-
-        deleting = true;
-        speed = 1500;
-
-    } else if (deleting && charIndex === 0) {
-
-        deleting = false;
-
-        wordIndex =
-            (wordIndex + 1) % words.length;
-
-        speed = 400;
-    }
-
-    setTimeout(typeEffect, speed);
+    typeEffect();
 }
 
-typeEffect();
 
+/* 4. ACTIVE NAVIGATION */
 
-const sections =
-    document.querySelectorAll("section[id]");
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".navbar a");
 
-const navLinks =
-    document.querySelectorAll(".navbar a");
-
-window.addEventListener("scroll", () => {
-
+function updateActiveNavigation() {
     let current = "home";
 
     sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 150;
+        const sectionTop = section.offsetTop - 150;
 
         if (window.scrollY >= sectionTop) {
             current = section.getAttribute("id");
         }
-
     });
 
     navLinks.forEach(link => {
-
         link.classList.toggle(
             "active",
-            link.getAttribute("href") === "#" + current
+            link.getAttribute("href") === `#${current}`
         );
-
     });
+}
 
-});
+window.addEventListener("scroll", updateActiveNavigation);
+updateActiveNavigation();
+
+
+/* 5. SCROLL REVEAL ANIMATION */
 
 const revealElements = document.querySelectorAll(
     ".section-title, .about-container, .skill-card, " +
@@ -140,92 +161,113 @@ const revealElements = document.querySelectorAll(
     ".learning-card, .contact-container"
 );
 
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12
+        }
+    );
 
-const observer = new IntersectionObserver(
-    (entries) => {
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+        observer.observe(element);
+    });
+} else {
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+}
 
-        entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
+/* 6. BACK TO TOP */
 
-                entry.target.classList.add("visible");
+const backTop = document.getElementById("backTop");
 
-                observer.unobserve(entry.target);
+if (backTop) {
+    function updateBackTop() {
+        backTop.classList.toggle("show", window.scrollY > 400);
+    }
 
-            }
+    window.addEventListener("scroll", updateBackTop);
+    updateBackTop();
 
+    backTop.addEventListener("click", event => {
+        event.preventDefault();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
         });
-
-    },
-    {
-        threshold: 0.12
-    }
-);
-
-revealElements.forEach(element => {
-    observer.observe(element);
-});
+    });
+}
 
 
-const contactForm =
-    document.getElementById("contactForm");
+/* 7. CONTACT FORM */
 
-const formMessage =
-    document.getElementById("formMessage");
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
 
-contactForm.addEventListener("submit", (event) => {
+if (contactForm && formMessage) {
+    contactForm.addEventListener("submit", event => {
+        event.preventDefault();
 
-    event.preventDefault();
+        const name = document.getElementById("name")?.value.trim();
+        const email = document.getElementById("email")?.value.trim();
+        const subject = document.getElementById("subject")?.value.trim();
+        const message = document.getElementById("message")?.value.trim();
 
-    const name =
-        document.getElementById("name").value.trim();
+        // ប្តូរទៅ Email ពិតរបស់អ្នក
+        const myEmail = "YOUR_EMAIL@example.com";
 
-    const email =
-        document.getElementById("email").value.trim();
+        if (
+            !name ||
+            !email ||
+            !subject ||
+            !message
+        ) {
+            formMessage.textContent =
+                "Please complete all fields.";
 
-    const subject =
-        document.getElementById("subject").value.trim();
+            return;
+        }
 
-    const message =
-        document.getElementById("message").value.trim();
+        if (myEmail === "YOUR_EMAIL@example.com") {
+            formMessage.textContent =
+                "Please configure your email address in script.js.";
 
-    // Change this to your real email
-    const myEmail = "kaoni071@email.com";
+            return;
+        }
 
-    if (myEmail === "kaoni071@email.com") {
+        const mailBody =
+            `Name: ${name}\n` +
+            `Email: ${email}\n\n` +
+            `Message:\n${message}`;
+
+        const mailLink =
+            `mailto:${myEmail}` +
+            `?subject=${encodeURIComponent(subject)}` +
+            `&body=${encodeURIComponent(mailBody)}`;
+
         formMessage.textContent =
-            "Please configure the recipient email in script.js.";
+            "Opening your email application...";
 
-        return;
-    }
+        window.location.href = mailLink;
+    });
+}
 
-    const mailBody =
-        `Name: ${name}\n` +
-        `Email: ${email}\n\n` +
-        `Message:\n${message}`;
 
-    const mailLink =
-        `mailto:${myEmail}` +
-        `?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(mailBody)}`;
+/* 8. AUTOMATIC FOOTER YEAR */
 
-    formMessage.textContent =
-        "Opening your email application...";
+const currentYear = document.getElementById("currentYear");
 
-    window.location.href = mailLink;
-
-});
-
-const footerYear = document.querySelector(".footer");
-
-if (footerYear) {
-    const yearText = footerYear.querySelector("p:last-child");
-
-    if (yearText) {
-        yearText.textContent =
-            `© ${new Date().getFullYear()} KAO NY. All Rights Reserved.`;
-    }
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
 }

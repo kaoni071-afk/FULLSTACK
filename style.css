@@ -1,3 +1,9 @@
+/* =========================================
+   KAO NY PORTFOLIO
+   Complete Responsive CSS
+========================================= */
+
+/* 1. ROOT VARIABLES */
 :root {
   --bg: #080d1b;
   --bg2: #10182b;
@@ -8,8 +14,10 @@
   --secondary: #00d4ff;
   --border: rgba(255, 255, 255, 0.09);
   --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  --gradient: linear-gradient(135deg, #7567ff, #438cff);
 }
 
+/* LIGHT MODE */
 body.light-mode {
   --bg: #f5f7ff;
   --bg2: #eaf0ff;
@@ -20,12 +28,17 @@ body.light-mode {
   --shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
 }
 
+/* 2. RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   text-decoration: none;
   scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 85px;
 }
 
 body {
@@ -38,21 +51,26 @@ body {
     color 0.3s;
 }
 
-section {
-  padding: 100px 8%;
-  scroll-margin-top: 75px;
-}
-
+body,
 button,
 input,
 textarea {
-  font-family: inherit;
+  font-family: "Poppins", sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
 }
 
 span {
   color: var(--primary);
 }
 
+/* 3. HEADER */
 .header {
   position: fixed;
   top: 0;
@@ -65,12 +83,14 @@ span {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   z-index: 1000;
+  transition: 0.3s;
 }
 
 .logo {
   color: var(--text);
   font-size: 27px;
   font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .logo span {
@@ -79,13 +99,32 @@ span {
 
 .navbar {
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 
 .navbar a {
   color: var(--muted);
   font-size: 12px;
+  font-weight: 500;
   transition: 0.3s;
+  position: relative;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--secondary);
+  transition: 0.3s;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+  width: 100%;
 }
 
 .navbar a:hover,
@@ -105,16 +144,21 @@ span {
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--text);
-  cursor: pointer;
   font-size: 17px;
+  transition: 0.3s;
+}
+
+.nav-actions button:hover {
+  color: var(--secondary);
+  border-color: var(--primary);
+  transform: translateY(-3px);
 }
 
 #menuBtn {
   display: none;
 }
 
-/* HOME */
-
+/* 4. HOME SECTION */
 .home {
   min-height: 100vh;
   display: flex;
@@ -122,7 +166,7 @@ span {
   justify-content: space-between;
   gap: 50px;
   position: relative;
-  padding-top: 130px;
+  padding: 140px 8% 100px;
 
   background:
     radial-gradient(
@@ -135,6 +179,7 @@ span {
 
 .home-content {
   max-width: 650px;
+  flex: 1;
 }
 
 .welcome {
@@ -151,6 +196,10 @@ span {
   font-weight: 800;
 }
 
+.home h1 span {
+  color: var(--primary);
+}
+
 .home h2 {
   font-size: 26px;
   margin: 12px 0;
@@ -160,6 +209,13 @@ span {
   color: var(--secondary);
   border-right: 2px solid var(--secondary);
   padding-right: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
 }
 
 .description {
@@ -170,10 +226,11 @@ span {
   font-size: 14px;
 }
 
+/* 5. BUTTONS */
 .home-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 12px;
   margin-bottom: 30px;
 }
 
@@ -182,10 +239,11 @@ span {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  padding: 13px 25px;
-  background: linear-gradient(135deg, var(--primary), #4b9cff);
-  color: white;
+  padding: 13px 23px;
+  background: var(--gradient);
+  color: #fff;
   border-radius: 8px;
+  font-size: 14px;
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
@@ -203,6 +261,30 @@ span {
   color: var(--text);
 }
 
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* CV BUTTONS */
+.btn-cv {
+  background: linear-gradient(135deg, #7657ff, #438cff);
+  color: #fff;
+}
+
+.btn-download {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--text);
+}
+
+.btn-cv:hover,
+.btn-download:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(118, 87, 255, 0.3);
+}
+
+/* 6. SOCIAL ICONS */
 .social-icons {
   display: flex;
   gap: 15px;
@@ -225,33 +307,53 @@ span {
   transform: translateY(-5px);
 }
 
+/* 7. PROFILE IMAGE */
 .home-image {
-  background-image: url("/Public/background.png");
   position: relative;
-  width: 340px;
+  width: 350px;
+  height: 370px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.home-image .image-circle {
+
+.image-circle {
   width: 320px;
   height: 350px;
-  padding: 9px;
+  padding: 8px;
   border-radius: 50%;
   border: 3px solid var(--primary);
-  box-shadow: 0 0 50px rgba(108, 99, 255, 0.25);
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(112, 157, 242, 0.35);
   animation: float 4s ease-in-out infinite;
+  background: var(--card);
 }
 
-.image-circle img {
+.profile-img {
   width: 100%;
   height: 100%;
+  display: block;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* 8. FLOATING CARD */
 .floating-card {
   position: absolute;
-  bottom: 15px;
-  left: -45px;
+  bottom: 25px;
+  left: -35px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -260,6 +362,7 @@ span {
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   border-radius: 12px;
+  z-index: 2;
 }
 
 .floating-card i {
@@ -281,6 +384,7 @@ span {
   font-size: 11px;
 }
 
+/* 9. SCROLL DOWN */
 .scroll-down {
   position: absolute;
   bottom: 25px;
@@ -289,17 +393,11 @@ span {
   font-size: 13px;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-15px);
-  }
+/* 10. SECTION TITLE */
+.section {
+  padding: 100px 8%;
+  scroll-margin-top: 75px;
 }
-
-/* SECTION TITLE */
 
 .section-title {
   text-align: center;
@@ -318,8 +416,7 @@ span {
   margin-top: 10px;
 }
 
-/* ABOUT */
-
+/* 11. ABOUT */
 .about {
   background: var(--bg2);
 }
@@ -349,7 +446,6 @@ span {
   line-height: 1.9;
   font-size: 14px;
   margin-bottom: 25px;
-  white-space: pre-line;
 }
 
 .info-grid {
@@ -369,8 +465,7 @@ span {
   color: var(--text);
 }
 
-/* SKILLS */
-
+/* 12. SKILLS */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -442,8 +537,7 @@ span {
   border-radius: 10px;
 }
 
-/* EDUCATION */
-
+/* 13. EDUCATION */
 .education {
   background: var(--bg2);
 }
@@ -500,8 +594,7 @@ span {
   margin-top: 10px;
 }
 
-/* PROJECTS */
-
+/* 14. PROJECTS */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -529,7 +622,7 @@ span {
   transition: 0.4s;
 }
 
-.project-card:hover img {
+.project-card:hover .project-image img {
   transform: scale(1.1);
 }
 
@@ -578,8 +671,7 @@ span {
   font-weight: 600;
 }
 
-/* CERTIFICATES */
-
+/* 15. CERTIFICATES */
 .certificates {
   background: var(--bg2);
 }
@@ -619,8 +711,7 @@ span {
   font-size: 11px;
 }
 
-/* LEARNING */
-
+/* 16. LEARNING */
 .learning-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -648,8 +739,7 @@ span {
   margin-top: 8px;
 }
 
-/* CONTACT */
-
+/* 17. CONTACT */
 .contact-container {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -714,6 +804,7 @@ span {
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(117, 103, 255, 0.12);
 }
 
 .contact-form button {
@@ -725,8 +816,7 @@ span {
   font-size: 13px;
 }
 
-/* FOOTER */
-
+/* 18. FOOTER */
 .footer {
   background: var(--bg2);
   padding: 35px 8%;
@@ -740,8 +830,7 @@ span {
   margin-top: 10px;
 }
 
-/* BACK TO TOP */
-
+/* 19. BACK TO TOP */
 .back-top {
   position: fixed;
   bottom: 25px;
@@ -755,10 +844,15 @@ span {
   border-radius: 10px;
   z-index: 999;
   box-shadow: var(--shadow);
+  transition: 0.3s;
 }
 
-/* REVEAL ANIMATION */
+.back-top:hover {
+  transform: translateY(-5px);
+  background: var(--secondary);
+}
 
+/* 20. SCROLL REVEAL */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -772,9 +866,13 @@ span {
   transform: translateY(0);
 }
 
-/* RESPONSIVE */
-
+/* 21. TABLET RESPONSIVE */
 @media (max-width: 1100px) {
+  .header {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
   .navbar {
     gap: 12px;
   }
@@ -783,16 +881,22 @@ span {
     font-size: 11px;
   }
 
+  .home {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
   .home-image {
-    width: 280px;
+    width: 300px;
   }
 
   .image-circle {
-    width: 270px;
-    height: 270px;
+    width: 280px;
+    height: 280px;
   }
 }
 
+/* 22. MOBILE NAVIGATION */
 @media (max-width: 900px) {
   #menuBtn {
     display: block;
@@ -808,6 +912,7 @@ span {
     padding: 25px;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     border-radius: 12px;
     transition: 0.3s;
     box-shadow: var(--shadow);
@@ -819,17 +924,24 @@ span {
 
   .navbar a {
     font-size: 14px;
+    padding: 5px 0;
   }
 
   .home {
     flex-direction: column-reverse;
     justify-content: center;
     text-align: center;
-    padding-bottom: 100px;
+    padding-top: 130px;
+    padding-bottom: 80px;
   }
 
   .home-content {
     max-width: 100%;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .home-buttons,
@@ -838,7 +950,11 @@ span {
   }
 
   .home-image {
-    margin: 0 auto;
+    margin: 0 auto 20px;
+  }
+
+  .floating-card {
+    left: -10px;
   }
 
   .scroll-down {
@@ -866,17 +982,40 @@ span {
   }
 }
 
+/* 23. SMALL MOBILE */
 @media (max-width: 550px) {
-  section {
+  .section {
     padding: 75px 6%;
   }
 
   .header {
-    padding: 15px 6%;
+    padding: 14px 6%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .home h1 {
+    font-size: 36px;
   }
 
   .home h2 {
     font-size: 19px;
+  }
+
+  .welcome {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .home-image {
+    width: 240px;
+    height: 260px;
   }
 
   .image-circle {
@@ -884,8 +1023,27 @@ span {
     height: 230px;
   }
 
-  .home-image {
-    width: 240px;
+  .floating-card {
+    bottom: 0;
+    left: -15px;
+    padding: 10px;
+  }
+
+  .floating-card strong {
+    font-size: 10px;
+  }
+
+  .floating-card small {
+    font-size: 9px;
+  }
+
+  .home-buttons {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 11px 15px;
+    font-size: 12px;
   }
 
   .section-title h2 {
@@ -900,58 +1058,138 @@ span {
     grid-template-columns: 1fr;
   }
 
-  .floating-card {
-    left: -15px;
-    padding: 10px;
+  .timeline {
+    padding-left: 25px;
   }
 
-  .floating-card strong {
-    font-size: 10px;
+  .timeline-dot {
+    left: -34px;
   }
 
   .footer {
     padding: 30px 6%;
   }
-  .hero-section {
-    position: relative;
-    min-height: 100vh;
-    background-color: #080b16;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
+
+  .contact-info h3 {
+    font-size: 22px;
   }
-  /* CV Buttons */
-  .btn-cv,
-  .btn-download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 22px;
-    margin: 10px 5px 0 0;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.3s ease;
+}
+
+/* 24. ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 25. IMPROVEMENTS */
+
+/* Prevent horizontal overflow */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+/* Better keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
+}
+
+/* Mobile navigation */
+@media (max-width: 900px) {
+  .navbar {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
   }
 
-  /* View CV */
-  .btn-cv {
-    background: linear-gradient(135deg, #7657ff, #438cff);
-    color: white;
+  .navbar.show {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    right: 5%;
+  }
+}
+
+/* Back to top button */
+.back-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(15px);
+}
+
+.back-top.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-top.show:hover {
+  transform: translateY(-5px);
+}
+
+/* Contact links */
+.contact-item a {
+  color: var(--text);
+  transition: 0.3s;
+  overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+  color: var(--secondary);
+}
+
+/* Image improvements */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Smooth card animation */
+.skill-card,
+.project-card,
+.learning-card,
+.certificate-card {
+  will-change: transform;
+}
+
+/* Small screen improvements */
+@media (max-width: 550px) {
+  .home-image {
+    max-width: 100%;
   }
 
-  /* Download CV */
-  .btn-download {
-    background: transparent;
-    border: 1px solid #7657ff;
-    color: white;
+  .floating-card {
+    max-width: 180px;
   }
 
-  .btn-cv:hover,
-  .btn-download:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(118, 87, 255, 0.3);
+  .contact-form button {
+    width: 100%;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .project-card,
+  .learning-card,
+  .certificate-card {
+    will-change: auto;
   }
 }
