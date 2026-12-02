@@ -3508,7 +3508,8 @@ dialog::backdrop {
     align-items: stretch;
   }
   .hero-actions .button {
-    flex: 1 1 auto;
+    flex: 1 1 11rem;
+    white-space: nowrap;
   }
   .hero-portrait {
     min-height: 27rem;
@@ -3723,6 +3724,14 @@ dialog::backdrop {
   }
   .role-line {
     font-size: 0.85rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .hero-actions .button {
+    width: 100%;
+    flex: 0 0 auto;
   }
   .floating-note {
     padding: 0.5rem 0.6rem;
