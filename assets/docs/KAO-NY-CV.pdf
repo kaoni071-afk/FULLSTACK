@@ -1,0 +1,93 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 5026 >>
+stream
+q 0.965 0.962 0.938 rg 0 0 595 842 re f Q
+q 0.035 0.060 0.060 rg 0 742 595 100 re f Q
+q 0.784 1.000 0.302 rg 0 838 595 4 re f Q
+q 0.396 0.902 0.784 rg 48 754 34 2 re f Q
+BT /F2 28 Tf 1 1 1 rg 48 802 Td (KAO NY) Tj ET
+BT /F1 10 Tf 0.396 0.902 0.784 rg 48 783 Td (Computer Science & Engineering  |  Frontend Developer) Tj ET
+BT /F1 8.4 Tf 0.760 0.800 0.780 rg 48 763 Td (Phnom Penh, Cambodia  |  +855 12 345 678  |  kaony.dev@gmail.com  |  github.com/kaony-dev) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 710 Td (PROFILE) Tj ET
+q 0.784 1.000 0.302 rg 48 704 30 2 re f Q
+BT /F1 8.9 Tf 0.330 0.380 0.360 rg 48 691 Td (Computer Science & Engineering student and frontend developer who turns ideas into fast, accessible,) Tj ET
+BT /F1 8.9 Tf 0.330 0.380 0.360 rg 48 679 Td (thoughtful digital products. Comfortable across the stack, with a strong eye for interface craft.) Tj ET
+BT /F1 8.9 Tf 0.330 0.380 0.360 rg 48 667 Td (Looking for an internship or junior role where clean engineering and good design meet.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 636 Td (EDUCATION) Tj ET
+q 0.784 1.000 0.302 rg 48 630 30 2 re f Q
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 618 Td (Royal University of Phnom Penh) Tj ET
+BT /F1 8.4 Tf 0.330 0.380 0.360 rg 360 618 Td (2023 - 2027 \(expected\)) Tj ET
+BT /F3 8.6 Tf 0.330 0.380 0.360 rg 48 606 Td (BSc in Computer Science & Engineering  |  GPA 3.78 / 4.0) Tj ET
+BT /F1 8.4 Tf 0.330 0.380 0.360 rg 48 592 Td (Coursework: software engineering, algorithms, databases, human-computer interaction.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 572 Td (Preah Sisowath High School) Tj ET
+BT /F1 8.4 Tf 0.330 0.380 0.360 rg 360 572 Td (2020 - 2023) Tj ET
+BT /F3 8.6 Tf 0.330 0.380 0.360 rg 48 560 Td (High School Diploma - Science Track  |  Grade A) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 530 Td (EXPERIENCE) Tj ET
+q 0.784 1.000 0.302 rg 48 524 30 2 re f Q
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 512 Td (Frontend Developer Intern  -  Angkor Digital) Tj ET
+BT /F1 8.4 Tf 0.330 0.380 0.360 rg 378 512 Td (Jun 2025 - Present  |  Phnom Penh) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 500 Td (Build responsive React interfaces, collaborate with designers, and improve performance and accessibility.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 482 Td (Freelance Web Developer  -  Self-employed) Tj ET
+BT /F1 8.4 Tf 0.330 0.380 0.360 rg 378 482 Td (2023 - Present  |  Remote) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 470 Td (Design and ship websites and small business tools, from wireframe to deployment and handover.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 452 Td (Web Team Lead  -  RUPP Computer Science Club) Tj ET
+BT /F1 8.4 Tf 0.330 0.380 0.360 rg 378 452 Td (2024 - 2025  |  Phnom Penh) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 440 Td (Led a six-person team, ran frontend workshops, and rebuilt the club's event platform for 400+ students.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 410 Td (SELECTED PROJECTS) Tj ET
+q 0.784 1.000 0.302 rg 48 404 30 2 re f Q
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 392 Td (FinTrack  |  Personal finance dashboard) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 380 Td (React, TypeScript, Node.js, PostgreSQL, Chart.js. Budgets, recurring transactions, and monthly reports.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 362 Td (Wanderly  |  Collaborative trip planner) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 350 Td (Next.js, Tailwind CSS, Supabase, Mapbox. Shared itineraries, maps, and smart packing lists.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 332 Td (Inkwell AI  |  AI writing companion) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 320 Td (Next.js, OpenAI API, Prisma, PostgreSQL. Tone controls, outlines, and a distraction-free editor.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 290 Td (SKILLS) Tj ET
+q 0.784 1.000 0.302 rg 48 284 30 2 re f Q
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 272 Td (Frontend:  HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind CSS, design systems) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 260 Td (Backend:  Node.js, Express, Python, Django, REST APIs, authentication, PHP, Laravel) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 248 Td (Data & tools:  PostgreSQL, Prisma, MongoDB, Redis, Git, GitHub, Figma, Docker, CI/CD, Linux) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.085 rg 48 218 Td (CERTIFICATES) Tj ET
+q 0.784 1.000 0.302 rg 48 212 30 2 re f Q
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 200 Td (Meta Front-End Developer Professional Certificate  |  Coursera  |  2025) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 188 Td (Google UX Design Professional Certificate  |  Coursera  |  2025) Tj ET
+BT /F1 8.6 Tf 0.330 0.380 0.360 rg 48 176 Td (AWS Cloud Practitioner Essentials  |  AWS Skill Builder  |  2024) Tj ET
+q 0.86 0.86 0.82 rg 48 112 499 0.6 re f Q
+BT /F1 7.8 Tf 0.330 0.380 0.360 rg 48 94 Td (References and a full project portfolio are available on request.) Tj ET
+BT /F1 7.8 Tf 0.330 0.380 0.360 rg 48 80 Td (Portfolio: kaony.dev  |  GitHub: github.com/kaony-dev  |  LinkedIn: linkedin.com/in/kaony) Tj ET
+
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000565 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5643
+%%EOF
