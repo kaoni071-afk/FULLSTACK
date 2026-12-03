@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#070b0c" />
+    <title>Ny Mart POS — Admin Dashboard</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('kaony-pos-theme');
+        if (savedTheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="mode-login">
+    <a class="skip-link" href="#view-root">Skip to dashboard</a>
+
+    <!-- ================= LOGIN ================= -->
+    <section class="login-screen" id="login-screen" aria-label="Sign in">
+      <div class="login-visual">
+        <div class="login-visual-top">
+          <span class="login-logo" aria-hidden="true">N</span>
+          <span class="login-logo-text">ny mart<small>point of sale</small></span>
+        </div>
+
+        <h1>Run the shop.<br /><em>Know the numbers.</em></h1>
+        <p class="login-lede">
+          Stock, sales, staff, and payments — a complete retail workspace for a
+          busy Phnom Penh minimart.
+        </p>
+
+        <ul class="login-features">
+          <li><span>01</span> Ring up sales with cash, QR, ABA &amp; ACLEDA</li>
+          <li><span>02</span> Live stock alerts and supplier payables</li>
+          <li><span>03</span> Daily profit, best sellers, and printable reports</li>
+        </ul>
+
+        <div class="login-preview" aria-hidden="true">
+          <div class="login-preview-head">
+            <span>Today</span>
+            <strong>$284.50</strong>
+          </div>
+          <div class="login-preview-bars">
+            <span style="--h: 38%"></span><span style="--h: 62%"></span>
+            <span style="--h: 46%"></span><span style="--h: 82%"></span>
+            <span style="--h: 58%"></span><span style="--h: 94%"></span>
+            <span style="--h: 72%"></span>
+          </div>
+          <div class="login-preview-foot">
+            <span><i class="dot dot--ok"></i> Register open</span>
+            <span>12 orders</span>
+          </div>
+        </div>
+
+        <p class="login-place">Phnom Penh, Cambodia · ICT</p>
+      </div>
+
+      <div class="login-panel">
+        <div class="login-card">
+          <p class="eyebrow">Admin dashboard</p>
+          <h2>Welcome back</h2>
+          <p class="login-sub">Sign in to manage the store. Demo data is stored only in this browser.</p>
+
+          <form id="login-form" novalidate>
+            <label class="field">
+              <span>Username</span>
+              <input
+                type="text"
+                id="login-user"
+                name="username"
+                placeholder="admin"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <span class="pass-wrap">
+                <input
+                  type="password"
+                  id="login-pass"
+                  name="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  id="login-show"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </span>
+            </label>
+            <p class="login-error" id="login-error" role="alert" hidden></p>
+            <button class="btn btn--primary btn--full btn--lg" type="submit">
+              Sign in <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="demo-block">
+            <p class="demo-title"><span>Demo accounts</span></p>
+            <div class="demo-accounts">
+              <button type="button" class="demo-account" data-demo-user="admin" data-demo-pass="admin123">
+                <span>Admin</span><small>admin123</small>
+              </button>
+              <button type="button" class="demo-account" data-demo-user="manager" data-demo-pass="manager123">
+                <span>Manager</span><small>manager123</small>
+              </button>
+              <button type="button" class="demo-account" data-demo-user="cashier" data-demo-pass="cashier123">
+                <span>Cashier</span><small>cashier123</small>
+              </button>
+            </div>
+          </div>
+
+          <p class="login-note">
+            No server, no tracking. All changes live in this browser’s storage —
+            reset any time from Settings.
+          </p>
+        </div>
+
+        <div class="login-links">
+          <a href="index.html">← Back to portfolio</a>
+          <span>© <span id="login-year">2026</span> Ny Mart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APP ================= -->
+    <div class="app" id="app" hidden>
+      <button
+        class="sidebar-overlay"
+        id="sidebar-overlay"
+        type="button"
+        aria-label="Close navigation"
+      ></button>
+
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="sidebar-brand" href="#/dashboard">
+          <span class="sidebar-mark" aria-hidden="true">N</span>
+          <span class="sidebar-brand-text">
+            <strong id="sidebar-store">Ny Mart</strong>
+            <small><span class="status-dot" aria-hidden="true"></span> <span id="sidebar-tagline">Mini mart &amp; daily essentials</span></small>
+          </span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Modules"></nav>
+
+        <div class="sidebar-foot">
+          <div class="sidebar-user">
+            <span class="avatar" id="sidebar-avatar">KN</span>
+            <div>
+              <strong id="sidebar-user-name">Kao Ny</strong>
+              <small id="sidebar-user-role">Administrator</small>
+            </div>
+            <button class="icon-btn" id="logout-btn" type="button" aria-label="Sign out" title="Sign out">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+              </svg>
+            </button>
+          </div>
+          <a class="sidebar-portfolio" href="index.html">
+            <span aria-hidden="true">↖</span> Portfolio site
+          </a>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="icon-btn topbar-menu"
+              id="sidebar-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+            <div class="crumbs">
+              <span id="crumb-store">Ny Mart</span>
+              <span class="crumb-sep" aria-hidden="true">/</span>
+              <strong id="crumb-page">Dashboard</strong>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <span class="topbar-date" id="topbar-date"></span>
+
+            <div class="lowstock-wrap" id="lowstock-wrap">
+              <button
+                class="topbar-btn"
+                id="lowstock-btn"
+                type="button"
+                aria-label="Low stock alerts"
+                aria-expanded="false"
+                aria-controls="lowstock-pop"
+                title="Low stock alerts"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z" />
+                  <path d="M10 19a2 2 0 0 0 4 0" />
+                </svg>
+                <span class="alert-count" id="lowstock-count" hidden>0</span>
+              </button>
+              <div class="lowstock-pop" id="lowstock-pop">
+                <div class="lowstock-head">
+                  <strong>Low stock</strong>
+                  <a href="#/inventory">Manage ↗</a>
+                </div>
+                <div id="lowstock-list"></div>
+              </div>
+            </div>
+
+            <button
+              class="topbar-btn theme-btn"
+              id="theme-toggle"
+              type="button"
+              aria-label="Switch to light mode"
+              aria-pressed="false"
+              title="Toggle theme"
+            >
+              <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z" />
+              </svg>
+              <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+            </button>
+
+            <div class="topbar-user">
+              <span class="avatar avatar--sm" id="topbar-avatar">KN</span>
+              <div>
+                <strong id="topbar-user-name">Kao Ny</strong>
+                <small id="topbar-user-role">Administrator</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="view-root" id="view-root" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Dynamic sheet dialog -->
+    <dialog class="modal-sheet" id="modal" aria-label="Dialog"></dialog>
+
+    <!-- Confirm dialog -->
+    <dialog class="modal-sheet modal-sheet--sm" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Please confirm</p>
+          <h2 id="confirm-title">Are you sure?</h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="confirm-message"></p>
+        <div class="form-actions">
+          <button class="btn btn--outline" id="confirm-cancel" type="button">Cancel</button>
+          <button class="btn btn--danger" id="confirm-ok" type="button">Delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="print-area" id="print-area" aria-hidden="true"></div>
+
+    <noscript>
+      <div class="noscript">Please enable JavaScript to use the Ny Mart dashboard.</div>
+    </noscript>
+
+    <script src="js/admin-store.js" defer></script>
+    <script src="js/admin-qr.js" defer></script>
+    <script src="js/admin-views.js" defer></script>
+    <script src="js/admin-app.js" defer></script>
+    <script src="js/admin-catalog-actions.js" defer></script>
+    <script src="js/admin-people-actions.js" defer></script>
+    <script src="js/admin-settings-actions.js" defer></script>
+  </body>
+</html>

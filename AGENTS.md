@@ -6,32 +6,45 @@ Guidance for AI agents working in this repository.
 
 A single-page personal portfolio for **KAO NY**, a Computer Science & Engineering student and frontend developer based in Phnom Penh. It is a self-contained static site: no framework, no bundler, no dependencies, no build step. All content is editable in the browser through a built-in "Content studio" that persists to `localStorage`.
 
+The repo also contains a second, independent demo app: **`src/admin.html`**, a Ny Mart POS & admin dashboard (vanilla JS, seeded `localStorage` data). It is linked discreetly from the portfolio footer and shares no runtime code with the portfolio.
+
 ## Tech stack
 
 - Plain **HTML5**, **CSS3**, and **vanilla JavaScript** (ES6+, classic script, `defer`).
 - No `package.json`, no npm dependencies, no compilation step, no tests, no linter config, no git repository.
 - Fonts from Google Fonts: **Space Grotesk** (display), **Instrument Serif** (accent italics), **DM Sans** (body).
-- All photography is stored locally in `assets/images/` (downloaded from Unsplash); no runtime image requests.
+- All photography is stored locally in `src/assets/images/` (downloaded from Unsplash); no runtime image requests.
 
 ## File structure
 
 ```
 FULLSTACK/
-├── index.html          # Full markup: 7 sections, header/footer, 4 dialogs
-├── css/
-│   └── style.css       # All styling: tokens, themes, layout, responsive, motion
-├── js/
-│   └── script.js       # Content model, rendering, interactions, editor, forms
-├── assets/
-│   ├── images/
-│   │   ├── profile1.jpg
-│   │   ├── cover.jpg
-│   │   ├── favicon.svg
-│   │   ├── projects/project-1.jpg … project-6.jpg
-│   │   └── gallery/gallery-1.jpg … gallery-6.jpg
-│   └── docs/
-│       └── KAO-NY-CV.pdf
-└── src/                # Empty — reserved, currently unused
+├── AGENTS.md
+└── src/                # All application files live here
+    ├── index.html      # Portfolio: 7 sections, header/footer, 4 dialogs
+    ├── admin.html      # Ny Mart POS demo shell (login + app + modals + print area)
+    ├── css/
+    │   ├── style.css   # Portfolio styling: tokens, themes, layout, responsive, motion
+    │   └── admin.css   # POS app styling: tokens, shell, views, POS, print, responsive
+    ├── js/
+    │   ├── script.js   # Portfolio content model, rendering, interactions, editor, forms
+    │   ├── admin-store.js  # POS data model, seeds, persistence, auth, permissions, helpers
+    │   ├── admin-qr.js     # Dependency-free QR encoder for staff attendance badges
+    │   ├── admin-views.js  # POS screen renderers (all modules) and HTML fragments
+    │   ├── admin-app.js    # POS runtime: shell, routing, modals, POS cart/checkout, receipts
+    │   ├── admin-catalog-actions.js  # products, categories, inventory, order actions
+    │   ├── admin-people-actions.js   # customers, suppliers, employees, expenses/incomes
+    │   └── admin-settings-actions.js # reports, settings, users/permissions, backup/reset
+    ├── assets/
+    │   ├── images/
+    │   │   ├── profile1.jpg
+    │   │   ├── cover.jpg
+    │   │   ├── favicon.svg
+    │   │   ├── projects/project-1.jpg … project-6.jpg
+    │   │   └── gallery/gallery-1.jpg … gallery-6.jpg
+    │   └── docs/
+    │       └── KAO-NY-CV.pdf
+    └── shots/          # Project and POS screenshots
 ```
 
 ## How to run
@@ -41,12 +54,12 @@ Serve the folder locally so relative paths and fonts behave consistently:
 ```powershell
 # from the project root
 python -m http.server 8080
-# then visit http://localhost:8080
+# then visit http://localhost:8080/src/
 ```
 
-Opening `index.html` directly also works. There is nothing to install or compile; reload after editing.
+Opening `src/index.html` directly also works. There is nothing to install or compile; reload after editing.
 
-## Page structure (index.html)
+## Page structure (src/index.html)
 
 | Section    | `id`        | Purpose                                                                  |
 | ---------- | ----------- | ------------------------------------------------------------------------ |
@@ -87,7 +100,25 @@ Global dialogs: `#admin-dialog` (content studio), `#item-dialog` (add/edit form)
 - Content studio: profile form, list CRUD with confirm-on-delete, messages inbox, image preview/upload, reset.
 - Local Phnom Penh clock (`Asia/Phnom_Penh`) and footer year.
 
-## Styling conventions (css/style.css)
+## POS demo app (src/admin.html)
+
+An independent single-page store admin demo. Serve the same folder and open `/src/admin.html`.
+
+- **Demo logins:** `admin / admin123` (all modules), `manager / manager123` (all except Settings), `cashier / cashier123` (dashboard, POS, orders, customers).
+- **Modules:** dashboard, POS, products, categories, inventory, orders, payments, income & expenses, customers, suppliers, employees, reports, settings. Theme toggle is global.
+- **Attendance scanning:** each employee has a `badge` code (for example `NYM-1003`). The attendance tab accepts a USB/Bluetooth scanner or typed code, and can scan QR badges with the camera via `BarcodeDetector`. A scan checks in, a second scan checks out, and arrivals after 09:00 are marked late.
+- **QR badges:** `admin-qr.js` holds a tiny dependency-free QR encoder (version 3-M, byte mode, fixed mask) exposed as `POS.qr.matrix()` / `POS.qr.svg()`. Employees → Team and the attendance roster have a QR button that opens a printable badge; the QR payload is just the `badge` code, so any scanner feeds straight into the attendance form. Keep the encoder before `admin-views.js` since views call it at render time.
+- **Storage:** all data under **`kaony-pos-v1`**, session under **`kaony-pos-user`** (`sessionStorage`), theme under **`kaony-pos-theme`**. Missing keys are seeded from `buildSeed()` on first load.
+- **Script order matters:** `admin-store.js` → `admin-qr.js` → `admin-views.js` → `admin-app.js` → action modules. Store exposes `window.POS` (`db`, `save`, lookups, `auth`, debts, report helpers). Views export renderers on `POS.views` (also `POS.posProductsHTML`, `receiptHTML`, `customerDetailHTML`, `supplierDetailHTML`). App builds `POS.ui`, `POS.actions`, `POS.forms` and `POS.app`; action modules extend the maps at load time.
+- **Data model:** `settings`, `categories`, `suppliers`, `products`, `customers`, `employees`, `users`, `rolePermissions`, `expenses`, `incomes`, `attendance`, `sales`, `purchases`, `moves`. Receivables/payables are derived from unpaid `sales` and `purchases`, not a separate ledger.
+- **Rendering:** navigate by hash (`#/products`). Views are pure functions of `POS.db` + `POS.ui`; call `POS.app.refreshView()` after mutations, `POS.app.renderApp()` when shell data changes (store name, nav permissions).
+- **POS:** cart in `POS.ui.pos`, totals via `POS.calcTotals`, payment methods `cash | qr | aba | acleda`, status `paid | pending`. Paid cash requires `cashReceived >= total`; pending sales create customer debt. Receipts print through `#print-area` and `body.is-printing` + `@media print`.
+- **Permissions:** `db.rolePermissions[role]` lists allowed module keys; Settings renders a checkbox matrix and saves immediately. Admin always has everything.
+- **Backups:** Settings can export the full DB as JSON (`ny-mart-backup-YYYY-MM-DD.json`) and import/replace it; reset removes the store key and reloads.
+- Escape user data with `esc()` before injecting into templates; keep IDs referenced by `admin-app.js` (`#view-root`, `#sidebar`, `#modal`, `#print-area`, etc.) in `admin.html`.
+- Demo data is Cambodia-flavoured: USD, ABA/ACLEDA/QR payments, Phnom Penh address, Khmer names. Keep it illustrative.
+
+## Styling conventions (src/css/style.css)
 
 - **Design tokens** in `:root`: colours (`--bg`, `--panel`, `--line`, `--text`, `--muted`, `--accent` lime, `--accent-2` mint, `--accent-3` coral), fonts, easings, radii. Light theme is a `[data-theme="light"]` token override.
 - Dark, near-black editorial-tech look; acid-lime/mint accents; glass panels, bento grids, marquees.
@@ -108,8 +139,8 @@ Global dialogs: `#admin-dialog` (content studio), `#item-dialog` (add/edit form)
 
 1. **No new dependencies, frameworks, or build tooling.** The project is intentionally dependency-free.
 2. Keep all three files in sync — new markup needs CSS and, if dynamic, a render function plus data.
-3. Do not add remote images or external assets beyond the Google Fonts links; imagery lives in `assets/images/`, documents in `assets/docs/`.
-4. `src/` is empty and unused — don't assume it holds anything; ask before creating a new structure there.
+3. Do not add remote images or external assets beyond the Google Fonts links; imagery lives in `src/assets/images/`, documents in `src/assets/docs/`.
+4. Keep all application files under `src/`; do not create new top-level runtime folders.
 5. Keep the page a single `index.html`; do not introduce routing or multiple pages without asking.
 6. Keep saved data backward-compatible: merge with `DEFAULT_DATA` and tolerate missing arrays/fields.
 7. Match the content voice: confident, concise, sentence case. Project and social URLs are illustrative placeholders — edit them in the Content studio.
@@ -117,8 +148,9 @@ Global dialogs: `#admin-dialog` (content studio), `#item-dialog` (add/edit form)
 
 ## Quick checklist after a change
 
-- [ ] `node --check js/script.js` passes.
-- [ ] Page loads with no console errors at `localhost:8080`.
+- [ ] `node --check src/js/script.js` passes.
+- [ ] `node --check src/js/admin*.js` passes for the POS app.
+- [ ] Page loads with no console errors at `localhost:8080/src/` (portfolio and `/src/admin.html`).
 - [ ] All sections render their data (skills, projects, gallery, etc.) and reveal animations fire.
 - [ ] Theme toggle, mobile menu, project filters/modal, gallery lightbox, and toast all work.
 - [ ] Content studio: edit profile, add/edit/delete an item in a few collections, upload an image, reset — then reload and confirm persistence.
